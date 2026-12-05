@@ -25,7 +25,8 @@ export const Logo = ({ light }: { light?: boolean }) => (
     <span className={light ? 'rounded-md bg-white px-2 py-1' : ''}>
       <img
         src="/images/nexora-logo.png"
-        alt="Nexora Smart Services Ltd"
+        alt=""
+        decoding="async"
         className="block h-16 w-auto max-w-[224px] object-contain"
       />
     </span>
@@ -39,6 +40,17 @@ export default function Layout() {
     setOpen(false)
     window.scrollTo(0, 0)
   }, [pathname])
+
+  useEffect(() => {
+    if (!open) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [open])
 
   const cls = ({ isActive }: { isActive: boolean }) =>
     `text-sm font-medium hover:text-sky-dark ${
@@ -85,14 +97,17 @@ export default function Layout() {
             className="lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-navigation"
+            type="button"
             onClick={() => setOpen(!open)}
           >
-            {open ? <X /> : <Menu />}
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
 
-        {open && (
-          <nav
+        <nav
+            hidden={!open}
+            id="mobile-navigation"
             aria-label="Mobile"
             className="flex flex-col gap-4 border-t border-navy/10 bg-white px-5 py-5 lg:hidden"
           >
@@ -113,7 +128,6 @@ export default function Layout() {
               Request a Consultation
             </Link>
           </nav>
-        )}
       </header>
 
       <main id="main">
@@ -218,7 +232,7 @@ export default function Layout() {
         aria-label="Chat with Nexora on WhatsApp"
         className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105"
       >
-        <MessageCircle />
+        <MessageCircle aria-hidden="true" />
       </a>
     </>
   )
