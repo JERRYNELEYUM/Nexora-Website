@@ -1,13 +1,31 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://nexora-website-52g.pages.dev/</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/about</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/services</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/software-solutions</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/industries</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/portfolio</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/blog</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/contact</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/privacy-policy</loc></url>
-<url><loc>https://nexora-website-52g.pages.dev/terms</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/about</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/data-management</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/software-it</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/inventory-business</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/digital-transformation</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/training</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/support</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/financial-consultancy</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/services/travel</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/software-solutions</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/software-solutions/stay</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/software-solutions/pos</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/hospitality</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/retail</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/wholesale</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/healthcare</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/education</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/ngos</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/smes</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/industries/government-corporate</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/portfolio</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/blog</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/contact</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/privacy-policy</loc></url>
+  <url><loc>https://nexora-website-52g.pages.dev/terms</loc></url>
 </urlset>

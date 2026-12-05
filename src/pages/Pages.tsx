@@ -2,88 +2,211 @@ import {useState} from 'react'
 import {Link,useParams} from 'react-router-dom'
 import {Seo,Section,Heading,PageHero,Mock,ServiceCard,ProductCard,IndustryCard,CTA} from '../components/ui'
 import {services,products,industries,values,projects,projectCategories,posts,blogCategories} from '../data/content'
-import {ExternalLink} from 'lucide-react'
+import {industryDetails} from '../data/industryDetails'
+import {ExternalLink,Check} from 'lucide-react'
 
-export const About=()=><>
-<Seo
-  path="/about"
-  title="About Nexora Smart Services Ltd"
-  desc="Discover Nexora Smart Services Ltd, an independent technology and business consultancy company headquartered in Buea, Cameroon, with a branch in Yaoundé."
-/>
 
-<PageHero
-  t="About Nexora Smart Services Ltd"
-  d="Empowering businesses and organisations through practical technology, innovative software and professional business solutions."
-/>
-
-<Section>
-  <Heading
-    k="Who We Are"
-    t="Technology and Business Solutions That Make a Difference"
-    d="Nexora Smart Services Ltd is an independent technology and business consultancy company committed to helping businesses, organisations and entrepreneurs work smarter, improve efficiency and achieve sustainable growth."
-  />
-
-  <div className="max-w-4xl space-y-4 text-slate leading-7">
-    <p>
-      Headquartered in Buea, Cameroon, with an active branch in Yaoundé, Nexora delivers practical solutions that combine technology expertise, business understanding and professional consultancy.
-    </p>
-
-    <p>
-      Our work spans custom software development, hotel management and booking solutions, point-of-sale and inventory management, data management and analytics, IT solutions, digital transformation, automation, training and business consultancy.
-    </p>
-
-    <p>
-      We serve businesses and organisations across different sectors, including hospitality, retail, wholesale, healthcare, education, NGOs and small and medium-sized enterprises.
-    </p>
-  </div>
-
-  <div className="mt-10 grid gap-5 md:grid-cols-2">
-    <div className="card">
-      <h2 className="text-xl font-bold">Our Mission</h2>
-      <p className="mt-2 text-slate leading-7">
-        To provide accessible, innovative and reliable technology and consultancy solutions that empower businesses and institutions to improve productivity, efficiency and sustainable growth.
-      </p>
-    </div>
-
-    <div className="card">
-      <h2 className="text-xl font-bold">Our Vision</h2>
-      <p className="mt-2 text-slate leading-7">
-        To become a trusted technology and business solutions provider in Cameroon and across Africa.
-      </p>
-    </div>
-  </div>
-
-  <div className="mt-12">
-    <Heading
-      k="How We Work"
-      t="Practical Solutions Built Around Your Needs"
-      d="We believe effective technology should solve real business problems. We take time to understand operational challenges and identify suitable solutions, whether through software, improved data processes, IT support, automation or professional consultancy."
+export const About = () => (
+  <>
+    <Seo
+      path="/about"
+      title="About Nexora Smart Services Ltd"
+      desc="Learn about Nexora Smart Services Ltd, an independent technology and business consultancy headquartered in Buea, Cameroon, with a branch in Yaoundé."
     />
-  </div>
 
-  <h2 className="mt-12 text-2xl font-bold">Our Core Values</h2>
+    <PageHero
+      t="About Nexora Smart Services Ltd"
+      d="Empowering Smart Solutions for Every Business."
+    />
 
-  <ul className="mt-4 flex flex-wrap gap-3">
-    {values.map(v=>(
-      <li
-        key={v}
-        className="rounded-full bg-mist px-4 py-2 text-sm font-semibold text-navy"
-      >
-        {v}
-      </li>
-    ))}
-  </ul>
+    <Section>
+      <div className="grid gap-10 lg:grid-cols-5">
+        <div className="space-y-5 lg:col-span-3">
+          <Heading
+            k="Who We Are"
+            t="Technology and Business Expertise Working Together"
+            d="Nexora Smart Services Ltd is an independent technology and business consultancy company helping businesses, organisations and entrepreneurs use practical solutions to work smarter, improve operations and make informed decisions."
+          />
 
-  <div className="card mt-12">
-    <h2 className="text-xl font-bold">Our Presence in Cameroon</h2>
-    <p className="mt-2 text-slate leading-7">
-      With our headquarters in Buea and an active branch in Yaoundé, Nexora Smart Services Ltd is positioned to support businesses and organisations in Cameroon through technology and professional consultancy services.
-    </p>
-  </div>
-</Section>
+          <div className="space-y-4 leading-7 text-slate">
+            <p>
+              Headquartered in Buea, Cameroon, with an active branch in
+              Yaoundé, we combine technology, software solutions and
+              professional consultancy to address real organisational needs.
+            </p>
 
-<CTA/>
-</>
+            <p>
+              Our areas of work include software development, hotel
+              management solutions, point-of-sale systems, inventory
+              management, data management, IT solutions, digital
+              transformation, automation, training and business consultancy.
+            </p>
+
+            <p>
+              We work with individuals, small and medium-sized businesses,
+              government organisations and NGOs across different sectors.
+              Our approach is to understand each client's requirements
+              before discussing suitable solutions and an agreed scope of work.
+            </p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-2">
+          <div className="card h-full space-y-5">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wide text-sky-dark">
+                Our Company
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-navy">
+                Independent. Practical. Solutions-focused.
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <p className="text-sm font-semibold text-navy">Headquarters</p>
+                <p className="text-slate">Buea, Cameroon</p>
+              </div>
+
+              <div>
+                <p className="text-sm font-semibold text-navy">Branch</p>
+                <p className="text-slate">Yaoundé, Cameroon</p>
+              </div>
+
+              <div>
+                <p className="text-sm font-semibold text-navy">Business Focus</p>
+                <p className="text-slate">
+                  Technology, software and business consultancy
+                </p>
+              </div>
+
+              <div>
+                <p className="text-sm font-semibold text-navy">Who We Serve</p>
+                <p className="text-slate">
+                  Individuals, SMEs, government organisations and NGOs
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="card">
+          <p className="text-sm font-semibold uppercase tracking-wide text-sky-dark">
+            Our Mission
+          </p>
+          <h2 className="mt-2 text-xl font-bold text-navy">
+            Making Better Solutions Accessible
+          </h2>
+          <p className="mt-3 leading-7 text-slate">
+            To provide accessible, innovative and reliable technology and
+            consultancy solutions that empower businesses and institutions
+            to improve productivity, efficiency and sustainable growth.
+          </p>
+        </div>
+
+        <div className="card">
+          <p className="text-sm font-semibold uppercase tracking-wide text-sky-dark">
+            Our Vision
+          </p>
+          <h2 className="mt-2 text-xl font-bold text-navy">
+            Building a Trusted Solutions Company
+          </h2>
+          <p className="mt-3 leading-7 text-slate">
+            To become a trusted technology and business solutions provider
+            in Cameroon and across Africa.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-14">
+        <Heading
+          k="Our Approach"
+          t="Understanding First. Solutions Second."
+          d="We believe effective technology should address real challenges. Our work begins with understanding the organisation, its processes and its priorities."
+        />
+
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              n: "01",
+              t: "Understand",
+              d: "We discuss your needs, existing processes and operational challenges."
+            },
+            {
+              n: "02",
+              t: "Recommend",
+              d: "We identify suitable technology or consultancy options based on your requirements."
+            },
+            {
+              n: "03",
+              t: "Implement",
+              d: "We work towards the agreed solution, scope and delivery arrangements."
+            },
+            {
+              n: "04",
+              t: "Support",
+              d: "We discuss the appropriate training and ongoing support for the solution."
+            }
+          ].map(step => (
+            <div key={step.n} className="card">
+              <span className="text-sm font-bold text-sky-dark">
+                {step.n}
+              </span>
+              <h3 className="mt-3 font-bold text-navy">{step.t}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate">
+                {step.d}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-14">
+        <Heading
+          k="Our Principles"
+          t="The Values Behind Our Work"
+          d="Our values guide how we approach our responsibilities, engage with clients and develop practical solutions."
+        />
+
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {values.map(v => (
+            <li
+              key={v}
+              className="rounded-full bg-mist px-4 py-2 text-sm font-semibold text-navy"
+            >
+              {v}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="card mt-14">
+        <div className="grid gap-5 md:grid-cols-2 md:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-sky-dark">
+              Our Presence
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-navy">
+              Rooted in Cameroon. Serving Diverse Organisations.
+            </h2>
+          </div>
+
+          <p className="leading-7 text-slate">
+            With our headquarters in Buea and an active branch in Yaoundé,
+            Nexora Smart Services Ltd serves organisations across Cameroon.
+            We aim to build practical working relationships and provide
+            solutions aligned with each client's needs.
+          </p>
+        </div>
+      </div>
+    </Section>
+
+    <CTA />
+  </>
+)
+
 
 
 export const Services=()=><><Seo path="/services" title="Our Services" desc="Explore Nexora Smart Services Ltd's software development, IT solutions, data management, business automation, training and consultancy services in Cameroon."/>
@@ -94,11 +217,274 @@ export const Services=()=><><Seo path="/services" title="Our Services" desc="Exp
 </Section>
 <CTA/></>
 
-export function ServiceDetail(){const {slug}=useParams();const s=services.find(x=>x.slug===slug)
- if(!s)return <Section><h1 className="text-3xl font-bold">Service not found</h1><Link to="/services" className="btn-p mt-6">View all services</Link></Section>
- return<><Seo path={`/services/${s.slug}`} title={s.title} desc={s.desc}/><PageHero t={s.title} d={s.desc}/>
- <Section><div className="grid gap-5 md:grid-cols-3">{[['Problem addressed',s.problem],['Customer benefit',s.benefit],['Relevant industries',s.industries]].map(([a,b])=><div key={a} className="card"><h2 className="font-bold">{a}</h2><p className="mt-2 text-sm text-slate">{b}</p></div>)}</div>
- <Link to={`/contact?service=${encodeURIComponent(s.title)}`} className="btn-p mt-8">Enquire about this service</Link></Section><CTA/></>}
+
+export function ServiceDetail() {
+  const { slug } = useParams()
+  const s = services.find(x => x.slug === slug)
+
+  if (!s) {
+    return (
+      <Section>
+        <h1 className="text-3xl font-bold">Service not found</h1>
+        <Link to="/services" className="btn-p mt-6">
+          View all services
+        </Link>
+      </Section>
+    )
+  }
+
+  return (
+    <>
+      <Seo
+        path={`/services/${s.slug}`}
+        title={`${s.title} | Nexora Smart Services`}
+        desc={s.desc}
+      />
+
+      <PageHero t={s.title} d={s.desc} />
+
+      <Section>
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            ['Problem addressed', s.problem],
+            ['Customer benefit', s.benefit],
+            ['Relevant industries', s.industries]
+          ].map(([heading, description]) => (
+            <div key={heading} className="card">
+              <h2 className="font-bold text-navy">{heading}</h2>
+              <p className="mt-2 text-sm leading-7 text-slate">
+                {description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wider text-sky-dark">
+              Understanding the service
+            </p>
+            <h2 className="mt-2 text-2xl font-bold text-navy md:text-3xl">
+              How Nexora Can Help
+            </h2>
+            <p className="mt-4 leading-8 text-slate">
+              {s.overview}
+            </p>
+          </div>
+
+          <div className="card">
+            <h2 className="text-xl font-bold text-navy">
+              Discuss Your Requirements
+            </h2>
+            <p className="mt-3 leading-7 text-slate">
+              Every organisation has different needs. Tell us about your
+              requirements so we can discuss an appropriate solution.
+            </p>
+            <Link
+              to={`/contact?service=${encodeURIComponent(s.title)}`}
+              className="btn-p mt-6 inline-flex"
+            >
+              Enquire about this service
+            </Link>
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+            What This Service Covers
+          </h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate">
+            Explore the areas of support we can discuss and scope around your
+            organisation's needs.
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {s.offerings.map((item, index) => (
+              <div key={index} className="card flex items-start gap-3">
+                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mist text-sm font-bold text-sky-dark">
+                  âœ“
+                </span>
+                <p className="text-sm leading-7 text-slate">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+            Expected Deliverables
+          </h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate">
+            The exact outputs depend on the agreed scope of work.
+          </p>
+
+          <div className="card mt-6">
+            <ul className="grid gap-4 md:grid-cols-2">
+              {s.deliverables.map((item, index) => (
+                <li key={index} className="flex items-start gap-3">
+                  <span className="font-bold text-sky-dark">âœ“</span>
+                  <span className="text-sm leading-7 text-slate">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+            Our Approach
+          </h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate">
+            We follow a practical process that begins with understanding your
+            needs and ends with an agreed solution and clear next steps.
+          </p>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {s.approach.map((step, index) => (
+              <div key={index} className="card">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-bold text-white">
+                  {index + 1}
+                </span>
+                <p className="mt-4 text-sm leading-7 text-slate">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-14">
+          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+            Frequently Asked Questions
+          </h2>
+
+          <div className="mt-6 space-y-4">
+            {s.faqs.map((faq, index) => (
+              <details key={index} className="card group">
+                <summary className="cursor-pointer list-none font-bold text-navy">
+                  <span className="flex items-center justify-between gap-4">
+                    {faq.question}
+                    <span className="text-xl text-sky-dark transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </span>
+                </summary>
+                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <div className="card mt-14 text-center">
+          <p className="text-sm font-bold uppercase tracking-wider text-sky-dark">
+            Take the next step
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-navy md:text-3xl">
+            Let's Discuss Your Business Needs
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-7 text-slate">
+            Contact Nexora Smart Services Ltd to discuss this service and
+            explore a practical solution for your organisation.
+          </p>
+          <Link
+            to={`/contact?service=${encodeURIComponent(s.title)}`}
+            className="btn-p mt-6 inline-flex"
+          >
+            Get in Touch
+          </Link>
+          <div className="mt-4">
+            <Link
+              to="/services"
+              className="text-sm font-semibold text-sky-dark hover:underline"
+            >
+              Explore all services
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      <CTA />
+    </>
+  )
+}
+export function ProductDetail(){
+  const {slug}=useParams()
+  const product=products.find(p=>p.slug===slug)
+
+  if(!product){
+    return <Section>
+      <Heading k="Software" t="Product not found" d="The requested software product could not be found."/>
+      <Link to="/software-solutions" className="btn-p">View Our Software</Link>
+    </Section>
+  }
+
+  return <>
+    <Seo
+      path={`/software-solutions/${product.slug}`}
+      title={`${product.name} | Nexora Smart Services`}
+      desc={product.desc}
+    />
+    <PageHero
+      t={product.name}
+      d={product.desc}
+    />
+    <Section>
+      <div className="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wider text-sky-dark">{product.cat}</p>
+          <h2 className="mt-3 text-3xl font-bold text-navy">A Practical Solution for Your Business</h2>
+          <p className="mt-4 leading-relaxed text-slate">{product.desc}</p>
+          <p className="mt-5 text-sm text-slate"><strong>Designed for:</strong> {product.target}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link to={`/contact?service=${encodeURIComponent('Demo: '+product.name)}`} className="btn-p">
+              Request a Demo
+            </Link>
+            <Link to="/software-solutions" className="btn-s">
+              All Software Solutions
+            </Link>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-sky/10 bg-mist p-3 shadow-lg">
+          <img
+  src={product.image}
+  alt={`${product.name} application dashboard`}
+  decoding="async"
+  className="w-full rounded-xl bg-white object-contain"
+/>
+        </div>
+      </div>
+    </Section>
+
+    <Section alt>
+      <Heading
+        k="Product Capabilities"
+        t={`What ${product.name} Offers`}
+        d="Explore the capabilities available in this software solution."
+      />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {product.features.map(feature=><div key={feature} className="card flex items-start gap-3">
+          <span className="rounded-full bg-sky/10 p-2">
+            <Check className="h-5 w-5 text-sky"/>
+          </span>
+          <span className="font-semibold text-navy">{feature}</span>
+        </div>)}
+      </div>
+    </Section>
+
+    <Section>
+      <div className="mx-auto max-w-3xl text-center">
+        <Heading
+          k="Take the Next Step"
+          t={`See How ${product.name} Can Support Your Operations`}
+          d="Contact Nexora Smart Services to discuss your requirements and request a demonstration of the application."
+        />
+        <Link to={`/contact?service=${encodeURIComponent('Demo: '+product.name)}`} className="btn-p">
+          Request a Demo
+        </Link>
+      </div>
+    </Section>
+  </>
+}
 export const Software=()=><><Seo path="/software-solutions" title="Software Solutions" desc="Discover Nexora Stay hotel management software and Nexora POS business management software with sales and inventory management features for businesses in Cameroon."/>
 <PageHero t="Our Software Solutions" d="Explore Nexora Stay and Nexora POS, practical software applications designed to support hotel operations, sales, stock control and day-to-day business management."/>
 <Section>
@@ -115,88 +501,262 @@ export const Industries=()=><><Seo path="/industries" title="Industries We Serve
 </div>
 </Section>
 <CTA/></>
+export function IndustryDetail(){
+  const {slug}=useParams()
+  const industry=industryDetails.find(item=>item.slug===slug)
+
+  if(!industry){
+    return <Section>
+      <Heading k="Industries" t="Industry page not found" d="The requested industry page could not be found."/>
+      <Link to="/industries" className="btn-p">View All Industries</Link>
+    </Section>
+  }
+
+  return <>
+    <Seo
+      path={`/industries/${industry.slug}`}
+      title={`${industry.title} | Nexora Smart Services`}
+      desc={industry.intro}
+    />
+    <PageHero t={industry.title} d={industry.intro}/>
+
+    <Section>
+      <Heading
+        k="Industry Challenges"
+        t="Understanding Your Operational Needs"
+        d={`Common challenges organisations in ${industry.title.toLowerCase()} may encounter.`}
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {industry.challenges.map(item=><article key={item} className="card">
+          <p className="font-semibold text-navy">{item}</p>
+        </article>)}
+      </div>
+    </Section>
+
+    <Section alt>
+      <Heading
+        k="How Nexora Can Help"
+        t="Practical Solutions for Your Organisation"
+        d="We assess your requirements and recommend appropriate technology, data management and consultancy solutions."
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {industry.solutions.map(item=><article key={item} className="card">
+          <p className="font-semibold text-navy">{item}</p>
+        </article>)}
+      </div>
+    </Section>
+
+    <Section>
+      <Heading
+        k="Relevant Services"
+        t="Services That Support Your Operations"
+        d="Explore the areas where Nexora can provide professional support."
+      />
+      <div className="flex flex-wrap gap-3">
+        {industry.services.map(service=><Link
+          key={service}
+          to="/services"
+          className="rounded-full border border-sky/20 bg-mist px-4 py-2 text-sm font-semibold text-navy hover:border-sky"
+        >
+          {service}
+        </Link>)}
+      </div>
+    </Section>
+
+    {industry.products.length>0&&<Section alt>
+      <Heading
+        k="Nexora Software"
+        t="Relevant Software Solutions"
+        d="Explore the Nexora applications relevant to this industry."
+      />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {industry.products.map(product=><article key={product.path} className="card">
+          <h3 className="text-xl font-bold text-navy">{product.name}</h3>
+          <Link to={product.path} className="mt-4 inline-flex text-sm font-semibold text-sky-dark hover:underline">
+            Explore {product.name}
+          </Link>
+        </article>)}
+      </div>
+    </Section>}
+
+    <Section>
+      <div className="mx-auto max-w-3xl text-center">
+        <Heading
+          k="Work With Nexora"
+          t={`Let's Discuss Your ${industry.title} Requirements`}
+          d="Tell us about your organisation and the challenges you want to address. Our team can discuss suitable solutions with you."
+        />
+        <Link
+          to={`/contact?service=${encodeURIComponent('Consultation: '+industry.title)}`}
+          className="btn-p"
+        >
+          Request a Consultation
+        </Link>
+        <div className="mt-4">
+          <Link to="/industries" className="text-sm font-semibold text-sky-dark hover:underline">
+            View All Industries
+          </Link>
+        </div>
+      </div>
+    </Section>
+  </>
+}
 export function Portfolio(){
 const [c,setC]=useState('All');
 const list=projects.filter(p=>c==='All'||p.category===c);
 
 return<>
-<Seo path="/portfolio" title="Our Projects & Portfolio" desc="Explore selected projects by Nexora Smart Services Ltd, including website development and digital solutions for businesses in Cameroon."/>
+<Seo path="/portfolio" title="Our Projects & Portfolio" desc="Explore selected projects delivered by Nexora Smart Services Ltd, including website development and digital solutions for businesses in Cameroon."/>
 <PageHero t="Our Projects & Portfolio" d="Discover selected projects that demonstrate how Nexora applies technology and digital solutions to real business needs."/>
 
 <Section>
-<Heading k="Our Work" t="Practical Solutions. Real Projects." d="We work with businesses and organisations to develop practical digital solutions that support their operations. Explore selected projects delivered by Nexora Smart Services Ltd."/>
+<Heading k="Our Work" t="Practical Solutions. Real Projects." d="Explore selected projects delivered by Nexora Smart Services Ltd. Each project highlights its purpose, the services provided and the value of the solution."/>
 
 <div className="mb-8 flex flex-wrap gap-2">
-{['All',...projectCategories].map(k=><button key={k} onClick={()=>setC(k)} aria-pressed={c===k} className={`rounded-full px-4 py-2 text-sm font-semibold ${c===k?'bg-navy text-white':'bg-mist text-navy'}`}>{k}</button>)}
+{['All',...projectCategories].map(k=>(
+  <button
+    key={k}
+    type="button"
+    onClick={()=>setC(k)}
+    aria-pressed={c===k}
+    className={`rounded-full px-4 py-2 text-sm font-semibold ${c===k?'bg-navy text-white':'bg-mist text-navy'}`}
+  >
+    {k}
+  </button>
+))}
 </div>
 
-{list.length?<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-{list.map(p=><article key={p.title} className="card">
+{list.length?<div className="grid gap-5 md:grid-cols-2">
+{list.map(p=><article key={p.title} className="card flex flex-col">
+<div className="flex flex-wrap items-center justify-between gap-2">
 <p className="text-xs font-semibold uppercase text-sky-dark">{p.category}</p>
-<h2 className="mt-1 text-xl font-bold">{p.title}</h2>
-<p className="mt-2 text-sm text-slate">{p.desc}</p>
-{p.url&&<a href={p.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sky-dark">Visit website <ExternalLink className="h-4 w-4"/></a>}
+<span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-navy">{p.status}</span>
+</div>
+<h2 className="mt-3 text-xl font-bold text-navy">{p.title}</h2>
+<p className="mt-2 text-sm leading-6 text-slate">{p.desc}</p>
+
+<div className="mt-5">
+<h3 className="text-sm font-bold text-navy">Project Objective</h3>
+<p className="mt-1 text-sm leading-6 text-slate">{p.objective}</p>
+</div>
+
+<div className="mt-5">
+<h3 className="text-sm font-bold text-navy">Services Delivered</h3>
+<ul className="mt-2 space-y-2">
+{p.services.map(service=><li key={service} className="flex items-start gap-2 text-sm text-slate">
+<span className="mt-1 text-sky-dark">✓</span>
+<span>{service}</span>
+</li>)}
+</ul>
+</div>
+
+{p.url&&<div className="mt-auto pt-6">
+<a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-sky-dark hover:underline">Visit live website <ExternalLink className="h-4 w-4"/></a>
+</div>}
 </article>)}
 </div>:<p className="text-slate">No projects in this category yet.</p>}
 </Section>
 <CTA/>
 </>}
 
-export const Blog=()=><>
-<Seo
-  path="/blog"
-  title="Insights"
-  desc="Practical insights on technology, software solutions, data management, inventory management and digital transformation from Nexora Smart Services Ltd."
-/>
+export const Blog=()=>{
+  const [activeCategory,setActiveCategory]=useState('All')
+  const [expandedPosts,setExpandedPosts]=useState<string[]>([])
 
-<PageHero
-  t="Insights & Business Resources"
-  d="Explore practical articles, technology insights and business guidance to help organisations improve operations, make better decisions and grow."
-/>
+  const filteredPosts=activeCategory==='All'
+    ?posts
+    :posts.filter(p=>p.category===activeCategory)
 
-<Section>
-  <Heading
-    k="Knowledge & Insights"
-    t="Ideas That Help Businesses Move Forward"
-    d="Discover useful information on software solutions, inventory management, digital transformation and data management."
-  />
+  const togglePost=(title:string)=>{
+    setExpandedPosts(current=>
+      current.includes(title)
+        ?current.filter(item=>item!==title)
+        :[...current,title]
+    )
+  }
 
-  <div className="mb-8 flex flex-wrap gap-2">
-    {blogCategories.map(k=>(
-      <span
-        key={k}
-        className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-navy"
-      >
-        {k}
-      </span>
-    ))}
-  </div>
+  return <>
+    <Seo
+      path="/blog"
+      title="Insights"
+      desc="Practical insights on technology, software solutions, data management, inventory management and digital transformation from Nexora Smart Services Ltd."
+    />
 
-  <div className="space-y-8">
-    {posts.map(p=>(
-      <article key={p.title} className="card">
-        <p className="text-xs font-semibold uppercase text-sky-dark">
-          {p.category}
-        </p>
+    <PageHero
+      t="Insights & Business Resources"
+      d="Explore practical articles, technology insights and business guidance to help organisations improve operations, make better decisions and grow."
+    />
 
-        <h2 className="mt-2 text-2xl font-bold text-navy">
-          {p.title}
-        </h2>
+    <Section>
+      <Heading
+        k="Knowledge & Insights"
+        t="Ideas That Help Businesses Move Forward"
+        d="Discover useful information on software solutions, inventory management, digital transformation and data management."
+      />
 
-        <p className="mt-3 mb-5 text-sm font-medium text-slate">
-          {p.excerpt}
-        </p>
+      <div className="mb-8 flex flex-wrap gap-2">
+        {blogCategories.map(category=>(
+          <button
+            key={category}
+            type="button"
+            onClick={()=>setActiveCategory(category)}
+            aria-pressed={activeCategory===category}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+              activeCategory===category
+                ?'bg-navy text-white'
+                :'bg-mist text-navy hover:bg-sky-100'
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
 
-        <div className="max-w-4xl space-y-4 text-slate leading-7">
-          {p.content.map((paragraph,index)=>(
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
-      </article>
-    ))}
-  </div>
-</Section>
-</>
+      <div className="space-y-6">
+        {filteredPosts.map(p=>{
+          const isExpanded=expandedPosts.includes(p.title)
+
+          return (
+            <article key={p.title} className="card">
+              <p className="text-xs font-semibold uppercase text-sky-dark">
+                {p.category}
+              </p>
+
+              <h2 className="mt-2 text-2xl font-bold text-navy">
+                {p.title}
+              </h2>
+
+              <p className="mt-3 text-sm font-medium leading-7 text-slate">
+                {p.excerpt}
+              </p>
+
+              {isExpanded&&(
+                <div className="mt-5 max-w-4xl space-y-4 leading-7 text-slate">
+                  {p.content.map((paragraph,index)=>(
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={()=>togglePost(p.title)}
+                aria-expanded={isExpanded}
+                className="mt-5 inline-flex items-center font-semibold text-sky-dark hover:text-navy"
+              >
+                {isExpanded?'Show less':'Read full article'}
+              </button>
+            </article>
+          )
+        })}
+
+        {filteredPosts.length===0&&(
+          <p className="text-slate">No articles are available in this category yet.</p>
+        )}
+      </div>
+    </Section>
+  </>
+}
 const Legal=({path,t,body}:{path:string;t:string;body:string[]})=><>
   <Seo path={path} title={t} desc={`${t} for Nexora Smart Services Ltd.`}/>
   <PageHero
