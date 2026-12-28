@@ -1,4 +1,4 @@
-import {useState} from 'react'
+﻿import {useState} from 'react'
 import {Link,useParams} from 'react-router-dom'
 import {Seo,Section,Heading,PageHero,Mock,ServiceCard,ProductCard,IndustryCard,CTA} from '../components/ui'
 import {services,products,industries,values,projects,projectCategories,posts,blogCategories} from '../data/content'
@@ -213,9 +213,10 @@ export const Services=()=><><Seo path="/services" title="Our Services" desc="Exp
 <PageHero t="Our Services" d="Practical technology, software and professional consultancy solutions designed to help businesses and organisations work smarter, operate efficiently and grow."/>
 <Section>
 <Heading k="How We Help" t="Solutions Designed Around Your Business" d="Every organisation faces different challenges. Nexora combines technology expertise and business consultancy to deliver practical solutions that address operational needs, improve efficiency and support informed decision-making."/>
-<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{services.map(s=><ServiceCard key={s.slug} s={s}/>)}</div>
+<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">{services.map(s=><ServiceCard key={s.slug} s={s}/>)}</div>
 </Section>
 <CTA/></>
+
 
 
 export function ServiceDetail() {
@@ -225,8 +226,8 @@ export function ServiceDetail() {
   if (!s) {
     return (
       <Section>
-        <h1 className="text-3xl font-bold">Service not found</h1>
-        <Link to="/services" className="btn-p mt-6">
+        <h1 className="text-2xl font-bold sm:text-3xl">Service not found</h1>
+        <Link to="/services" className="btn-p mt-6 w-full sm:w-auto">
           View all services
         </Link>
       </Section>
@@ -244,7 +245,7 @@ export function ServiceDetail() {
       <PageHero t={s.title} d={s.desc} />
 
       <Section>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
           {[
             ['Problem addressed', s.problem],
             ['Customer benefit', s.benefit],
@@ -259,50 +260,50 @@ export function ServiceDetail() {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="mt-10 grid gap-6 sm:mt-14 sm:gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-sky-dark">
+            <p className="text-xs font-bold uppercase tracking-wider text-sky-dark sm:text-sm">
               Understanding the service
             </p>
-            <h2 className="mt-2 text-2xl font-bold text-navy md:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold leading-tight text-navy sm:text-3xl">
               How Nexora Can Help
             </h2>
-            <p className="mt-4 leading-8 text-slate">
+            <p className="mt-4 text-sm leading-7 text-slate sm:text-base sm:leading-8">
               {s.overview}
             </p>
           </div>
 
           <div className="card">
-            <h2 className="text-xl font-bold text-navy">
+            <h2 className="text-xl font-bold text-navy sm:text-2xl">
               Discuss Your Requirements
             </h2>
-            <p className="mt-3 leading-7 text-slate">
+            <p className="mt-3 text-sm leading-7 text-slate sm:text-base">
               Every organisation has different needs. Tell us about your
               requirements so we can discuss an appropriate solution.
             </p>
             <Link
               to={`/contact?service=${encodeURIComponent(s.title)}`}
-              className="btn-p mt-6 inline-flex"
+              className="btn-p mt-6 w-full sm:w-auto"
             >
               Enquire about this service
             </Link>
           </div>
         </div>
 
-        <div className="mt-14">
-          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+        <div className="mt-10 sm:mt-14">
+          <h2 className="text-2xl font-bold leading-tight text-navy sm:text-3xl">
             What This Service Covers
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate sm:text-base">
             Explore the areas of support we can discuss and scope around your
             organisation's needs.
           </p>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {s.offerings.map((item, index) => (
               <div key={index} className="card flex items-start gap-3">
                 <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mist text-sm font-bold text-sky-dark">
-                  âœ“
+                  ✓
                 </span>
                 <p className="text-sm leading-7 text-slate">{item}</p>
               </div>
@@ -310,19 +311,19 @@ export function ServiceDetail() {
           </div>
         </div>
 
-        <div className="mt-14">
-          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+        <div className="mt-10 sm:mt-14">
+          <h2 className="text-2xl font-bold leading-tight text-navy sm:text-3xl">
             Expected Deliverables
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate sm:text-base">
             The exact outputs depend on the agreed scope of work.
           </p>
 
-          <div className="card mt-6">
-            <ul className="grid gap-4 md:grid-cols-2">
+          <div className="card mt-5 sm:mt-6">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               {s.deliverables.map((item, index) => (
                 <li key={index} className="flex items-start gap-3">
-                  <span className="font-bold text-sky-dark">âœ“</span>
+                  <span className="font-bold text-sky-dark">✓</span>
                   <span className="text-sm leading-7 text-slate">{item}</span>
                 </li>
               ))}
@@ -330,16 +331,16 @@ export function ServiceDetail() {
           </div>
         </div>
 
-        <div className="mt-14">
-          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+        <div className="mt-10 sm:mt-14">
+          <h2 className="text-2xl font-bold leading-tight text-navy sm:text-3xl">
             Our Approach
           </h2>
-          <p className="mt-3 max-w-3xl leading-7 text-slate">
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-slate sm:text-base">
             We follow a practical process that begins with understanding your
             needs and ends with an agreed solution and clear next steps.
           </p>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {s.approach.map((step, index) => (
               <div key={index} className="card">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-navy font-bold text-white">
@@ -351,23 +352,25 @@ export function ServiceDetail() {
           </div>
         </div>
 
-        <div className="mt-14">
-          <h2 className="text-2xl font-bold text-navy md:text-3xl">
+        <div className="mt-10 sm:mt-14">
+          <h2 className="text-2xl font-bold leading-tight text-navy sm:text-3xl">
             Frequently Asked Questions
           </h2>
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
             {s.faqs.map((faq, index) => (
               <details key={index} className="card group">
-                <summary className="cursor-pointer list-none font-bold text-navy">
+                <summary className="min-h-11 cursor-pointer list-none font-bold text-navy">
                   <span className="flex items-center justify-between gap-4">
-                    {faq.question}
-                    <span className="text-xl text-sky-dark transition-transform group-open:rotate-45">
+                    <span className="text-sm leading-6 sm:text-base">
+                      {faq.question}
+                    </span>
+                    <span className="shrink-0 text-xl text-sky-dark transition-transform group-open:rotate-45">
                       +
                     </span>
                   </span>
                 </summary>
-                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate">
+                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate sm:text-base">
                   {faq.answer}
                 </p>
               </details>
@@ -375,20 +378,20 @@ export function ServiceDetail() {
           </div>
         </div>
 
-        <div className="card mt-14 text-center">
-          <p className="text-sm font-bold uppercase tracking-wider text-sky-dark">
+        <div className="card mt-10 text-center sm:mt-14">
+          <p className="text-xs font-bold uppercase tracking-wider text-sky-dark sm:text-sm">
             Take the next step
           </p>
-          <h2 className="mt-2 text-2xl font-bold text-navy md:text-3xl">
+          <h2 className="mt-2 text-2xl font-bold leading-tight text-navy sm:text-3xl">
             Let's Discuss Your Business Needs
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl leading-7 text-slate">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate sm:text-base">
             Contact Nexora Smart Services Ltd to discuss this service and
             explore a practical solution for your organisation.
           </p>
           <Link
             to={`/contact?service=${encodeURIComponent(s.title)}`}
-            className="btn-p mt-6 inline-flex"
+            className="btn-p mt-6 w-full sm:w-auto"
           >
             Get in Touch
           </Link>
@@ -407,6 +410,7 @@ export function ServiceDetail() {
     </>
   )
 }
+
 export function ProductDetail(){
   const {slug}=useParams()
   const product=products.find(p=>p.slug===slug)

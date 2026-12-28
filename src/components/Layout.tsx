@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Menu, X, Phone, MessageCircle } from 'lucide-react'
@@ -27,7 +27,7 @@ export const Logo = ({ light }: { light?: boolean }) => (
         src="/images/nexora-logo.png"
         alt=""
         decoding="async"
-        className="block h-16 w-auto max-w-[224px] object-contain"
+        className="block h-12 w-auto max-w-[190px] object-contain sm:h-14 sm:max-w-[210px] lg:h-16 lg:max-w-[224px]"
       />
     </span>
   </Link>
@@ -67,7 +67,7 @@ export default function Layout() {
       </a>
 
       <header className="sticky top-0 z-40 border-b border-navy/10 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2 sm:px-5 sm:py-3">
           <Logo />
 
           <nav
@@ -94,7 +94,7 @@ export default function Layout() {
           </Link>
 
           <button
-            className="lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg text-navy hover:bg-mist focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -106,17 +106,19 @@ export default function Layout() {
         </div>
 
         <nav
-            hidden={!open}
-            id="mobile-navigation"
-            aria-label="Mobile"
-            className="flex flex-col gap-4 border-t border-navy/10 bg-white px-5 py-5 lg:hidden"
-          >
+  id="mobile-navigation"
+  aria-label="Mobile"
+  aria-hidden={!open}
+  className={`${open ? 'flex' : 'hidden'} flex-col gap-2 border-t border-navy/10 bg-white px-4 py-4 sm:px-5 sm:py-5 lg:hidden`}
+>
             {nav.map(([to, l]) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
-                className={cls}
+                className={({ isActive }) =>
+  `${cls({ isActive })} flex min-h-11 items-center rounded-lg px-3`
+}
               >
                 {l}
               </NavLink>
