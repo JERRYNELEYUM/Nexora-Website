@@ -21,23 +21,23 @@ export default function Home(){return(<>
 
 {/* Hero */}
 <div className="overflow-hidden bg-gradient-to-br from-sky/20 via-mist to-white">
-  <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-2 md:py-24">
+  <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-5 sm:py-14 md:grid-cols-2 md:gap-12 md:py-24">
     <div>
       <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-sky/20 bg-white px-4 py-2 text-sm font-semibold text-sky-dark">
         <Sparkles className="h-4 w-4"/>
         Empowering Smart Solutions for Every Business
       </p>
-      <h1 className="text-4xl font-extrabold leading-tight text-navy md:text-5xl lg:text-6xl">
+      <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-navy min-[375px]:text-4xl sm:text-5xl lg:text-6xl">
         Smarter Technology. Better Business.
       </h1>
-      <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate">
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-slate sm:mt-5 sm:text-lg">
         We help businesses and organisations simplify operations through practical software, reliable IT solutions, data management and professional business consultancy.
       </p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link to="/software-solutions" className="btn-p inline-flex items-center gap-2">
+      <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
+        <Link to="/software-solutions" className="btn-p inline-flex min-h-12 w-full items-center justify-center gap-2 sm:w-auto">
           Explore Our Software <ArrowRight className="h-4 w-4"/>
         </Link>
-        <Link to="/contact?service=Consultation" className="btn-s">
+        <Link to="/contact?service=Consultation" className="btn-s min-h-12 w-full sm:w-auto">
           Talk to Our Team
         </Link>
       </div>
@@ -47,14 +47,14 @@ export default function Home(){return(<>
       </div>
     </div>
 
-    <div className="relative mx-auto w-full max-w-xl">
+    <div className="relative mx-auto mt-3 w-full max-w-xl sm:mt-0">
       <div className="absolute -inset-5 -z-10 rotate-2 rounded-3xl bg-sky/10"/>
       <img
         src="/images/products/nexora-stay-dashboard.png"
         alt="Nexora Stay hotel management dashboard"
         fetchPriority="high"
         decoding="async"
-        className="w-full rounded-2xl border border-sky/10 bg-white p-2 shadow-xl"
+        className="w-full rounded-xl border border-sky/10 bg-white p-1.5 shadow-lg sm:rounded-2xl sm:p-2 sm:shadow-xl"
       />
       <div className="absolute -bottom-6 -left-3 hidden rounded-xl border border-sky/10 bg-white p-2 shadow-lg sm:block">
         <img
